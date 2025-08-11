@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TOOOdOOOO</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        background: #ffffffff;
+      }
+
+      .container {
+        display: flex;
+        height: 100vh;
+      }
+      .main {
+        background-image: linear-gradient(to bottom, #000000, #ff5900);
+        flex: auto;
+        padding: 30px;
+        overflow-y: auto;
+      }
+      .main h1 {
+        font-size: 28px;
+        margin-bottom: 20px;
+      }
+
+      .wall {
+        display: grid;
+        font-size: 7px;
+        gap: 20px;
+        color: #ffffff;
+      }
+
+      .note {
+        background: #fff;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        min-height: 150px;
+        transition: transform 0.2s;
+      }
+
+      .note:hover {
+        transform: translateY(-5px);
+      }
+
+      .note h4 {
+        margin-bottom: 10px;
+        font-size: 16px;
+      }
+
+      .note ul {
+        padding-left: 18px;
+      }
+
+      .note p {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .orange {
+        background-image: linear-gradient(to bottom, #ff5100, #fea02c);
+      }
+      .add-new {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-image: linear-gradient(to bottom, #fea02c, #ff5100);
+        font-size: 36px;
+        color: #ffffff;
+        cursor: pointer;
+      }
+      a {
+        text-decoration: none;
+      }
+      .btn-complete {
+        height: 50px;
+        width: 100px;
+        background: #ffffff;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+      .btn-complete1 {
+        height: 50px;
+        width: 100px;
+        background: #ffffffff;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+      .btn-delete {
+        height: 50px;
+        width: 100px;
+        background: #000000ff;
+        color: #ffffff;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+      .btn-delete1 {
+        height: 50px;
+        width: 100px;
+        background: #000000ff;
+        color: #ffffff;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+      form {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        margin-top: 30px;
+      }
+      #title1 {
+        border: oldlace;
+        height: 100px;
+        width: 300px;
+        background-image: linear-gradient(to bottom, #ff9100, #ff5a00);
+        border-radius: 6px;
+      }
+      textarea {
+        border: oldlace;
+        height: 100px;
+        width: 300px;
+        background-image: linear-gradient(to bottom, #ff9100, #ff5a00);
+        border-radius: 6px;
+      }
+      button[type="submit"] {
+        border: oldlace;
+        background: #ff5a00;
+        color: #ffffff; 
+        background-image: linear-gradient(to bottom, #ff9100, #ff5a00);
+        border-radius: 6px;
+      }
+      .container {
+        display: flex;
+        height: 100vh;
+        background: #000000;
+      }
+      h1 {
+        font-size: 24px;
+        color: #ffffff;
+      }
+      .form-container {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="main">
+        <h1>Sticky Wall</h1>
+        <div class="wall" id="wall">
+          {% for todo in todos %}
+          <div class="note orange">
+            <h1>{{todo.title}}</h1>
+            <p>{{todo.description}}</p>
+            <p>{{todo.created_at}}</p>
+            <a href="{% url 'complete_todo' todo.id %}">
+              <button class="btn-complete">Complete</button>
+            </a>
+            <a href="{% url 'delete_todo' todo.id %}">
+              <button class="btn-delete">Delete</button>
+            </a>
+          </div>
+
+          {%endfor%}
+
+          <div class="note add-new" id="btn-add">
+            <span>+</span>
+          </div>
+        </div>
+        <div class="form-container">
+          <form action="{% url 'add_todo' %}" method="post">
+            {% csrf_token %}
+            <input id="title1" type="text" placeholder="Title" name="title" required />
+            <textarea placeholder="Description" name="description" required></textarea>
+            <button type="submit">Add Todo</button>
+          </form>
+        </div>
+      </div>
+      <div class="main">
+        <h1>Completed Todo's</h1>
+        <div class="wall" id="wall">
+          {% for todo in complete_todo %}
+          <div class="note orange">
+            <h1>{{todo.title}}</h1>
+            <p>{{todo.description}}</p>
+            <p>{{todo.created_at}}</p>
+            <a href="{% url 'complete_todo' todo.id %}">
+              <button class="btn-complete1">Not Complete</button>
+            </a>
+            <a href="{% url 'delete_todo' todo.id %}">
+              <button class="btn-delete1">Delete</button>
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <script>
+        const btnAdd = document.getElementById("btn-add");
+        const formContainer = document.querySelector(".form-container");
+        btnAdd.addEventListener("click", () => {
+          formContainer.style.display = "block";
+          btnAdd.style.display = "none";
+        });
+    </script>
+  </body>
+</html>
+

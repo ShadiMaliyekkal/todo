@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login & Register</title>
+  <style>
+    body {
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #2a5298;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.btn {
+  width: 100%;
+  padding: 12px;
+  background: #2a5298;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #1e3c72;
+}
+
+p {
+  text-align: center;
+  margin-top: 15px;
+}
+
+a {
+  color: #2a5298;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+.button-group {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-box">
+      <h1 id="form-title">Login</h1>
+      <form id="form">
+        <div class="input-group">
+          <input type="text" id="username" placeholder="Username" required />
+          <input type="email" id="email" placeholder="Email" />
+          <input type="password" id="password" placeholder="Password" required />
+        </div>
+
+        <div class="button-group">
+          <button type="submit" class="btn" id="submit-btn">Login</button>
+          <p id="toggle-text">
+            Don't have an account? <a href="#" onclick="switchForm()">Register</a>
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const emailInput = document.getElementById("email");
+    const formTitle = document.getElementById("form-title");
+    const submitBtn = document.getElementById("submit-btn");
+    const toggleText = document.getElementById("toggle-text");
+
+    let isLogin = true;
+
+    function switchForm() {
+      isLogin = !isLogin;
+
+      if (isLogin) {
+        emailInput.style.display = "none";
+        formTitle.textContent = "Login";
+        submitBtn.textContent = "Login";
+        toggleText.innerHTML = `Don't have an account? <a href="#" onclick="switchForm()">Register</a>`;
+      } else {
+        emailInput.style.display = "block";
+        formTitle.textContent = "Register";
+        submitBtn.textContent = "Register";
+        toggleText.innerHTML = `Already have an account? <a href="#" onclick="switchForm()">Login</a>`;
+      }
+    }
+
+    // Hide email input by default (login mode)
+    emailInput.style.display = "none";
+  </script>
+</body>
+</html>
